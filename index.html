@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <body style="background-image: url('background.png'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; margin: 0;">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <div class="logo-icon-wrapper">
+                <i data-lucide="cloud-sun" class="logo-icon"></i>
+            </div>
+           
+        </div>
+
+        <form id="weatherForm" class="search-form">
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="city" placeholder="Rechercher une ville..." autocomplete="off">
+                <button type="submit" class="search-btn-hidden" aria-label="Rechercher"></button>
+            </div>
+            <div id="errorMessage" class="error-toast"></div>
+        </form>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-link active">
+                <i data-lucide="layout-grid" class="nav-icon"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i data-lucide="calendar" class="nav-icon"></i>
+                <span>Forecast</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i data-lucide="map" class="nav-icon"></i>
+                <span>Map</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i data-lucide="bell" class="nav-icon"></i>
+                <span>Alerts</span>
+            </a>
+            <button class="settings-btn" type="button" aria-label="Paramètres">
+                <i data-lucide="settings" class="settings-icon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="dashboard-viewport">
+        <div id="loading" class="loading-overlay">
+            <div class="spinner"></div>
+            <span>Chargement des données météo...</span>
+        </div>
+
+        <section class="card-container">
+            <div class="weather-card">
+                <div class="card-header">
+                    <div class="location-info">
+                        <i data-lucide="map-pin" class="location-pin"></i>
+                        <h2 id="ville-pays"><span id="ville">Jacmel</span>, <span id="pays">Haiti</span></h2>
+                    </div>
+                    <p class="weather-subtitle">Current Weather</p>
+                </div>
+
+                <div class="card-body">
+                    <div class="weather-display">
+                        <div id="weather-icon-large" class="weather-illustration-container">
+                            <i data-lucide="sun" class="weather-large-icon state-sunny"></i>
+                        </div>
+                        <div class="temperature-container">
+                            <span id="temperature">21.5</span><span class="temp-symbol">°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-divider-horizontal"></div>
+
+                <div class="card-footer-details">
+                    <div class="details-section detail-condition">
+                        <div class="detail-icon-wrapper" id="condition-icon-wrapper">
+                            <i data-lucide="cloud-sun" class="detail-icon condition-color"></i>
+                        </div>
+                        <span id="meteo" class="detail-value">Partly Cloudy</span>
+                    </div>
+
+                    <div class="details-divider-vertical"></div>
+
+                    <div class="details-section detail-wind">
+                        <div class="detail-icon-wrapper">
+                            <i data-lucide="wind" class="detail-icon wind-color"></i>
+                        </div>
+                        <div class="detail-text">
+                            <span id="vent" class="detail-value">14.2 km/h</span>
+                            <span class="detail-label">Wind Speed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-update-time">
+                    <i data-lucide="clock" class="update-clock-icon"></i>
+                    <span id="update-text">Updated just now</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
